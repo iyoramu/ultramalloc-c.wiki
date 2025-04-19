@@ -1,20 +1,70 @@
-# Core Design Philosophy
+# 🎯 UltraMalloc Design Principles
 
-## Guiding Principles
-1. **Zero-overhead for releases**
-2. **Diagnosability without recompilation**
-3. **Secure-by-default**
+## Core Philosophy
 
-## Key Decisions
-| Component | Choice | Rationale |
-|-----------|--------|-----------|
-| Alignment | 16-byte | SIMD friendly |
-| Header | 8 bytes | Minimal overhead |
-| Threading | Fine-grained locks | Balanced contention |
+### 1. **Performance First**
+```mermaid
+pie
+    title Optimization Focus Areas
+    "Allocation Speed" : 40
+    "Memory Efficiency" : 30
+    "Thread Scalability" : 20
+    "Debug Features" : 10
+```
 
-## Constraints
-- Minimum allocation: 16 bytes
-- Maximum single alloc: 1GB
-- No initialization required
+### 2. **Diagnosability**
+- Built-in instrumentation with <5% overhead
+- Runtime-configurable tracing:
+  ```c
+  setenv("ULTRAMALLOC_TRACE", "blocks,fragmentation", 1);
+  ```
 
-[Back to Wiki Home](Home)
+### 3. **Security by Default**
+- Guard pages between allocations
+- Free-list poisoning pattern: `0xBADF00D`
+- Allocation canary values
+
+## Key Design Decisions
+
+| Component | Implementation Choice | Rationale |
+|-----------|-----------------------|-----------|
+| **Small Allocations** | Per-thread cache + size classes | Reduce lock contention |
+| **Large Allocations** | Direct mmap with guard pages | Isolate big chunks |
+| **Free Operations** | Delayed coalescing | Balance perf/fragmentation |
+| **Alignment** | 16-byte boundary | SSE/AVX compatibility |
+
+## Constraints & Guarantees
+
+✅ **Must Support**
+- Allocation sizes: 16B to 1GB
+- Thread-safe operations
+- Zero initialization option
+
+❌ **Will Not Support**
+- Allocations >1GB (use direct mmap)
+- Non-power-of-2 alignments
+- Legacy systems without virtual memory
+
+## Evolution Principles
+
+1. **Backward Compatibility**
+   - API versioning with `ULTRAMALLOC_V2` macros
+   - Deprecation warnings for old features
+
+2. **Portability Layer**
+   ```c
+   #if defined(_WIN32)
+   #define OS_ALLOC(size) VirtualAlloc(...)
+   #else
+   #define OS_ALLOC(size) mmap(...)
+   #endif
+   ```
+
+3. **Tunable Parameters**
+   ```bash
+   # Runtime configuration
+   export ULTRAMALLOC_CACHE_SIZE=16384
+   export ULTRAMALLOC_MMAP_THRESHOLD=131072
+   ```
+
+[Back to Wiki Home](Home.md) | [View Architecture](Architecture)
