@@ -26,8 +26,7 @@ Welcome to the official documentation hub for **UltraMalloc** - the high-perform
 | [🔍 Debug Tools](Debug-Tools) | Leak detection and visualization |
 
 ## 📚 Quick Links
-- [Contribution Guide](../CONTRIBUTING)
-- [Issue Tracker](../../issues)
+- [Contribution Guide](../CONTRIBUTING.md)
 
 ## 🗺 Navigation Help
 ```mermaid
@@ -42,7 +41,7 @@ flowchart TD
 
 ## 🆕 Getting Started
 1. Read the [Architecture Overview](Architecture)
-2. Set up your [Development Environment](Development-Environment)
+2. Set up your [Development Environment](Development‐Environment)
 
 ---
 
