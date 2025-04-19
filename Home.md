@@ -15,7 +15,7 @@ Welcome to the official documentation hub for **UltraMalloc** - the high-perform
 | Page | Description |
 |------|-------------|
 | [🛠 Development Setup](Development‐Environment) | Environment configuration guide |
-| [💻 Coding Standards](Coding-Standards) | Style guide and best practices |
+| [💻 Coding Standards](Coding‐Standards) | Style guide and best practices |
 | [🧪 Testing Guide](Testing-Guide) | How to write and run tests |
 
 ### Subsystem Deep Dives
