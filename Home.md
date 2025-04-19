@@ -8,7 +8,7 @@ Welcome to the official documentation hub for **UltraMalloc** - the high-perform
 | Page | Description |
 |------|-------------|
 | [📐 Architecture Overview](Architecture) | High-level design and components |
-| [🧭 Design Principles](Design-Principles) | Philosophy and key decisions |
+| [🧭 Design Principles](Design‐Principles) | Philosophy and key decisions |
 | [📊 Performance Metrics](Performance-Metrics) | Benchmark results and analysis |
 
 ### For Developers
